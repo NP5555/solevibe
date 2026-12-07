@@ -15,6 +15,11 @@ Custom full-stack footwear e-commerce platform and unified CRM built purely with
 - **`frontend/` (Next.js 15 App Router + React 19 + Tailwind CSS v4)**
   - Storefront: `/`, `/shop`, `/product/[slug]`, `/checkout`, `/track`, `/policies/[slug]`, `/account`
   - Unified CRM Control Center: `/crm`
+  - **Hero carousel** (`frontend/src/components/HeroCarousel.tsx`, branch `feature/hero-carousel-original-ui`):
+    original UI preserved; header image section shows multiple scrolling images
+    (bundled `public/hero/*.jpg` + live featured catalog), seamless infinite
+    loop, auto-advance, prev/next + dots + pause, keyboard/swipe, captions,
+    `prefers-reduced-motion`. No other revamp applied.
 
 ## Quick Start
 

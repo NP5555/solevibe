@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Category, Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
+import { CarouselSlide, HeroCarousel } from '@/components/HeroCarousel';
 
 export default function HomePage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -24,6 +25,17 @@ export default function HomePage() {
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
+
+  // Multiple catalog photos joining the scrolling header carousel
+  const extraSlides: CarouselSlide[] = featured
+    .filter((p) => p.imageUrl)
+    .slice(0, 6)
+    .map((p) => ({
+      src: p.imageUrl,
+      alt: p.name,
+      caption: p.name,
+      tag: p.badge ?? p.category?.name ?? 'SoleVibe',
+    }));
 
   return (
     <div>
@@ -74,12 +86,9 @@ export default function HomePage() {
           </div>
 
           <div className="relative">
-            <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-              <img
-                src="https://thesolevibe.com/wp-content/uploads/2025/10/New-1-19.jpg"
-                alt="SoleVibe Featured Men's Footwear"
-                className="w-full h-full object-cover"
-              />
+            {/* Header image section — scrolling carousel, multiple images */}
+            <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#141413]">
+              <HeroCarousel extraSlides={extraSlides} interval={3200} />
             </div>
             <div className="hidden sm:flex absolute -bottom-5 -left-5 bg-white text-stone-900 p-4 rounded-2xl shadow-xl border border-stone-200 items-center gap-3">
               <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0" />

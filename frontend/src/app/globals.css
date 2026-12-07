@@ -15,3 +15,58 @@ body {
   background-color: var(--bg-ivory);
   color: var(--ink-charcoal);
 }
+
+/* ------------------------------------------------- hero scrolling carousel */
+.hero-carousel {
+  outline: none;
+}
+
+.carousel-slide {
+  position: relative;
+}
+
+.carousel-img {
+  animation: kenburns 8s ease-out both;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.carousel-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: rgba(20, 20, 19, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  transition: all 0.2s ease;
+  z-index: 20;
+  cursor: pointer;
+}
+
+.carousel-btn:hover {
+  background: var(--camel-gold);
+  border-color: var(--camel-gold);
+  transform: scale(1.05);
+}
+
+.carousel-btn:focus-visible {
+  outline: 2px solid var(--camel-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-img {
+    animation: none;
+  }
+}
