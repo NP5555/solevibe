@@ -88,7 +88,7 @@ export default function HomePage() {
           <div className="relative">
             {/* Header image section — scrolling carousel, multiple images */}
             <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#141413]">
-              <HeroCarousel extraSlides={extraSlides} interval={3200} />
+              <HeroCarousel extraSlides={extraSlides} interval={1600} />
             </div>
             <div className="hidden sm:flex absolute -bottom-5 -left-5 bg-white text-stone-900 p-4 rounded-2xl shadow-xl border border-stone-200 items-center gap-3">
               <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0" />

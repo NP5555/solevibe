@@ -32,7 +32,7 @@ export const HERO_SLIDES: CarouselSlide[] = [
 export function HeroCarousel({
   slides = HERO_SLIDES,
   extraSlides = [],
-  interval = 3200,
+  interval = 1600,
   className = '',
 }: {
   slides?: CarouselSlide[];
@@ -181,7 +181,7 @@ export function HeroCarousel({
         className="flex h-full w-full"
         style={{
           transform: `translateX(-${pos * 100}%)`,
-          transition: withTransition ? 'transform 850ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+          transition: withTransition ? 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
         }}
         onTransitionEnd={onTransitionEnd}
       >

@@ -35,12 +35,12 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  animation: kenburns 8s ease-out both;
+  animation: kenburns 4s ease-out both;
 }
 
 @keyframes kenburns {
   from {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
   to {
     transform: scale(1);
