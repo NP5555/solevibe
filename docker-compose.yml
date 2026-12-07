@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: solevibe-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: solevibe
+      POSTGRES_PASSWORD: solevibe_dev_password
+      POSTGRES_DB: solevibe
+    ports:
+      - "5434:5432"
+    volumes:
+      - solevibe_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U solevibe -d solevibe"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  solevibe_pgdata:
