@@ -47,8 +47,147 @@ body {
   }
 }
 
+/* ------------------------------------------------------- animation layer */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes captionUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out both;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+/* rise into place, then float (badge) */
+.animate-rise-float {
+  animation:
+    fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+    floaty 5s ease-in-out 0.9s infinite;
+}
+
+/* simple stagger helpers for the hero */
+.stagger-1 {
+  animation-delay: 0.06s;
+}
+.stagger-2 {
+  animation-delay: 0.14s;
+}
+.stagger-3 {
+  animation-delay: 0.22s;
+}
+.stagger-4 {
+  animation-delay: 0.3s;
+}
+.stagger-5 {
+  animation-delay: 0.38s;
+}
+.stagger-6 {
+  animation-delay: 0.46s;
+}
+
+/* carousel caption replays whenever its slide becomes active */
+.carousel-slide.is-active .carousel-caption {
+  animation: captionUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/*
+ * Scroll reveal via CSS scroll-driven animations. Purely progressive:
+ * browsers without `animation-timeline` simply show the content normally.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: fadeUp both;
+      animation-timeline: view();
+      animation-range: entry 2% cover 24%;
+    }
+  }
+}
+
+/* subtle lift for cards */
+.lift-on-hover {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+.lift-on-hover:hover {
+  transform: translateY(-4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .carousel-img {
     animation: none;
+  }
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-slide-down,
+  .animate-floaty,
+  .animate-rise-float,
+  .reveal,
+  .carousel-slide.is-active .carousel-caption {
+    animation: none !important;
+  }
+  .lift-on-hover:hover {
+    transform: none;
   }
 }

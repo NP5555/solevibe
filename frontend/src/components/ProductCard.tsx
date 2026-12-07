@@ -12,7 +12,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/product/${product.slug}`}
-      className="group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl hover:border-stone-300 transition-all duration-300 flex flex-col"
+      className="lift-on-hover group bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:shadow-xl hover:border-stone-300 flex flex-col"
     >
       <div className="relative aspect-[4/3] bg-stone-100 overflow-hidden">
         <img

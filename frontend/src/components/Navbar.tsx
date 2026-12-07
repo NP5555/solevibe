@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { LayoutDashboard, Menu, PackageSearch, ShoppingBag, User, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { useCart } from '@/lib/cart-context';
 
@@ -10,9 +10,23 @@ export function Navbar() {
   const { itemCount, setDrawerOpen } = useCart();
   const { user, isStaff } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#FAF8F5]/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b bg-[#FAF8F5]/95 backdrop-blur-md transition-shadow duration-300 ${
+        scrolled
+          ? 'border-stone-300/80 shadow-sm'
+          : 'border-stone-200/80 shadow-none'
+      }`}
+    >
       <div className="bg-[#141413] text-stone-100 text-xs py-2 px-4 text-center tracking-wide">
         <span className="font-medium text-[#D99B52]">ALLOW TO OPEN PARCEL</span> before COD payment
         nationwide · Free shipping over Rs. 3,500 · 7-Day Size Exchange · Coupon{' '}
@@ -111,7 +125,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-stone-200 bg-[#FAF8F5] px-4 py-4 space-y-2 text-sm font-medium">
+        <div className="animate-slide-down md:hidden border-t border-stone-200 bg-[#FAF8F5] px-4 py-4 space-y-2 text-sm font-medium">
           <Link href="/shop" onClick={() => setMobileOpen(false)} className="block py-1.5">
             Shop All Footwear
           </Link>

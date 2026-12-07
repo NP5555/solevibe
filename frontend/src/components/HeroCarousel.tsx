@@ -188,7 +188,9 @@ export function HeroCarousel({
         {renderSlides.map((slide, i) => (
           <div
             key={`${slide.src}-${i}`}
-            className="carousel-slide relative shrink-0 basis-full min-w-full h-full"
+            className={`carousel-slide relative shrink-0 basis-full min-w-full h-full ${
+              i === pos ? 'is-active' : ''
+            }`}
             aria-hidden={i === pos ? undefined : true}
           >
             <img
@@ -202,7 +204,7 @@ export function HeroCarousel({
             {/* scrim */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/80 via-[#141413]/10 to-[#141413]/25" />
             {(slide.tag || slide.caption) && (
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-3">
+              <div className="carousel-caption absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-3">
                 <div className="text-white">
                   {slide.tag && (
                     <span className="inline-block px-2.5 py-1 mb-2 rounded-full bg-[#C48341] text-white text-[10px] font-bold uppercase tracking-wider shadow-md">
