@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 export interface CarouselSlide {
   src: string;
@@ -68,7 +67,6 @@ export function HeroCarousel({
   const [pos, setPos] = useState(n > 1 ? 1 : 0);
   const [withTransition, setWithTransition] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -100,22 +98,14 @@ export function HeroCarousel({
     setPos((p) => Math.max(p - 1, 0));
   }, [infinite]);
 
-  const goToReal = useCallback(
-    (realIndex: number) => {
-      if (!infinite) return;
-      setPos(realIndex + 1);
-    },
-    [infinite],
-  );
-
   // auto-advance
   useEffect(() => {
-    if (!infinite || paused || userPaused) return;
+    if (!infinite || paused) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
       return;
     const id = window.setInterval(goNext, interval);
     return () => window.clearInterval(id);
-  }, [infinite, paused, userPaused, interval, goNext, pos]);
+  }, [infinite, paused, interval, goNext, pos]);
 
   const onTransitionEnd = useCallback(
     (e: React.TransitionEvent<HTMLDivElement>) => {
@@ -231,68 +221,6 @@ export function HeroCarousel({
         ))}
       </div>
 
-      {infinite && (
-        <>
-          {/* controls */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              goPrev();
-            }}
-            className="carousel-btn absolute left-3 top-1/2 -translate-y-1/2 z-10"
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              goNext();
-            }}
-            className="carousel-btn absolute right-3 top-1/2 -translate-y-1/2 z-10"
-            aria-label="Next image"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-
-          {/* dots + pause */}
-          <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setUserPaused((p) => !p);
-              }}
-              className="carousel-btn !w-8 !h-8"
-              aria-label={userPaused ? 'Resume auto-scroll' : 'Pause auto-scroll'}
-            >
-              {userPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5">
-            {allSlides.map((s, realIndex) => (
-              <button
-                key={s.src}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  goToReal(realIndex);
-                }}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  realIndex === activeDot
-                    ? 'w-7 bg-[#C48341]'
-                    : 'w-1.5 bg-white/50 hover:bg-white/80'
-                }`}
-                aria-label={`Go to image ${realIndex + 1}`}
-                aria-current={realIndex === activeDot ? 'true' : undefined}
-              />
-            ))}
-          </div>
-        </>
-      )}
     </div>
   );
 }

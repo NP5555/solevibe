@@ -19,13 +19,22 @@ body {
 /* ------------------------------------------------- hero scrolling carousel */
 .hero-carousel {
   outline: none;
+  padding: 0;
+  margin: 0;
 }
 
 .carousel-slide {
   position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .carousel-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   animation: kenburns 8s ease-out both;
 }
 
@@ -36,33 +45,6 @@ body {
   to {
     transform: scale(1);
   }
-}
-
-.carousel-btn {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 9999px;
-  background: rgba(20, 20, 19, 0.55);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(6px);
-  transition: all 0.2s ease;
-  z-index: 20;
-  cursor: pointer;
-}
-
-.carousel-btn:hover {
-  background: var(--camel-gold);
-  border-color: var(--camel-gold);
-  transform: scale(1.05);
-}
-
-.carousel-btn:focus-visible {
-  outline: 2px solid var(--camel-gold);
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
